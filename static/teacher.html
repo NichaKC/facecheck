@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css"><title>อาจารย์ | เช็คชื่อ</title></head><body>
+<section class="login" id="login" hidden><div><h1>ห้องเรียนของอาจารย์</h1><p>เปิดคาบ สแกนทั้งห้อง แล้วตรวจเฉพาะคนที่ AI ไม่มั่นใจ</p></div>
+<div><h2 id="lt">เข้าสู่ระบบ</h2><form id="lf"><label>รหัสผ่าน<input type="password" id="pw" required autocomplete="current-password"></label><button class="main">ตกลง</button></form><p class="hint" id="lh" hidden></p></div></section>
+<div id="app" hidden>
+<header><div class="wrap"><b>เช็คชื่อ</b><nav><button data-tab="check">คาบเรียน</button><button data-tab="people">นักศึกษา</button><button data-tab="past">ประวัติ</button></nav><button id="out">ออกจากระบบ</button></div></header>
+<main class="wrap">
+<section id="check">
+ <div id="noclass" class="stack" hidden><h1>เปิดคาบเรียน</h1>
+ <form id="of" class="form">
+  <label class="wide">ชื่อวิชา<input id="o_title" required maxlength="100" placeholder="เช่น คณิตศาสตร์ 1"></label>
+  <label>ห้อง<input id="o_room" maxlength="60"></label><label>นับว่าสายหลังผ่านไป (นาที)<input id="o_late" type="number" value="15" min="0" max="300"></label>
+  <label>จำนวนแถว<input id="o_rows" type="number" value="3" min="1" max="20"></label><label>ที่นั่งต่อแถว<input id="o_cols" type="number" value="4" min="1" max="20"></label>
+  <h2 class="wide">ตำแหน่งห้องเรียน</h2>
+  <label class="check wide"><input type="checkbox" id="o_geo" checked><span>นักศึกษาที่เช็คเองต้องอยู่ใกล้ห้อง</span></label>
+  <label class="geo">ละติจูด<input id="o_lat" inputmode="decimal"></label><label class="geo">ลองจิจูด<input id="o_lng" inputmode="decimal"></label><label class="geo">รัศมี (เมตร)<input id="o_rad" type="number" value="80" min="20" max="2000"></label>
+  <button type="button" id="o_here" class="geo">ใช้ตำแหน่งเครื่องนี้</button>
+  <div class="wide"><button class="main">เปิดคาบ</button></div></form></div>
+ <div id="live" class="stack" hidden>
+  <div class="row between"><div><h1 id="s_title"></h1><p class="soft" id="s_sub"></p></div><button id="close" class="danger">ปิดคาบ</button></div>
+  <div class="work"><div class="stack">
+   <div class="stage"><div class="view" id="view"><p id="empty">แนบภาพห้องเรียน หรือเปิดกล้องหันไปทางนักศึกษา</p><img id="pic" hidden alt="ภาพห้องเรียนที่สแกน"><video id="vid" hidden playsinline muted></video><div id="boxes"></div></div>
+   <div class="bar row"><button class="chalk" id="cam">เปิดกล้อง</button><button id="attach">แนบภาพ</button><button id="sample" hidden>ใช้ภาพตัวอย่าง</button><input type="file" id="file" accept="image/*" hidden><span id="scanmsg" role="status"></span></div></div>
+   <div id="rev" class="stack" hidden><h2>AI ไม่มั่นใจ รบกวนช่วยดู</h2><div class="review" id="revs"></div></div>
+   <div class="stack"><div><h2>ผังที่นั่ง</h2><p class="soft small">กรอบทึบคือที่นักศึกษาแจ้ง กรอบประคือที่ประมาณจากภาพ</p></div><div class="scroll"><div id="map"></div></div></div>
+  </div><div class="stack"><div class="count num" id="count"></div><ul class="people" id="list"></ul></div></div></div>
+</section>
+<section id="people" class="stack" hidden><h1>นักศึกษา</h1>
+ <form id="nf" class="form"><label>รหัสนักศึกษา<input id="n_sid" required maxlength="20"></label><label>ชื่อ นามสกุล<input id="n_name" required maxlength="100"></label><label>รูปหน้าตรง (ได้ถึง 5 รูป)<input id="n_ph" type="file" accept="image/*" multiple required></label>
+ <label class="check wide"><input type="checkbox" id="n_ok" required><span>เจ้าของใบหน้ายินยอมให้เก็บและใช้รูปเพื่อเช็คชื่อแล้ว</span></label><div class="wide row"><button class="main">เพิ่มนักศึกษา</button><button type="button" id="bulk">เพิ่มหลายคนจากไฟล์รูป</button><input id="bulkf" type="file" accept="image/*" multiple hidden></div><p class="wide soft small">เพิ่มหลายคน: ตั้งชื่อไฟล์แบบ 66010001_สมชาย ใจดี.jpg แล้วเลือกทุกไฟล์พร้อมกัน</p></form>
+ <div id="pins" class="hint" hidden></div><div class="cards" id="cards"></div><input type="file" id="more" accept="image/*" hidden></section>
+<section id="past" class="stack" hidden><h1>ประวัติ</h1><div class="scroll"><table><thead><tr><th>วันที่<th>วิชา<th>มา<th>สาย<th>ลา<th>ไม่ได้เช็ค<th></tr></thead><tbody id="hist"></tbody></table></div></section>
+</main></div><div id="toast" role="status"></div><script src="/static/common.js"></script><script src="/static/teacher.js"></script></body></html>

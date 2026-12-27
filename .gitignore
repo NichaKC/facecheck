@@ -1,0 +1,7 @@
+data/
+.claude/
+.venv/
+__pycache__/
+demo/faces/
+demo/selfies/
+demo/class.jpg
